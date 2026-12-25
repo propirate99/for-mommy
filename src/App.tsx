@@ -8,7 +8,7 @@
  * - 3D Bouquet Code:  /assets/aistudio/flowers_e1d2fe5b.js  (loaded via index.html)
  * - Shader Core Ref:  /assets/aistudio/main_c916780d.js     (adapted in src/utils/bouquetWebgl.ts)
  *
- * Strictly zero letters, envelopes, poems, or extra UI clutter.
+ * Includes a warm apology letter and original poems inside the interactive paper card.
  */
 
 import { useCallback, useEffect, useState } from 'react';
