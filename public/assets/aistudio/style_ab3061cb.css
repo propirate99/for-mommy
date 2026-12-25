@@ -1,0 +1,15 @@
+:root { --ink: #f4e8d4; --dim: #cdbfa6; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: #0d100e; color: var(--ink); font: 400 17px/1.45 Spectral, Georgia, serif; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+canvas:active { cursor: grabbing; }
+button { font: inherit; color: inherit; }
+button { cursor: pointer; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 3px; background: none; }
+:focus-visible { outline: 2px solid #f5a860; outline-offset: 2px; }
+#bar { position: fixed; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 6px; opacity: 0; pointer-events: none; transition: opacity .7s; }
+#bar.on { opacity: 1; pointer-events: auto; }
+#bar button { color: var(--dim); text-shadow: 0 1px 8px #000; }
+#bar button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
+.clean #bar { display: none; }
+#problem { position: fixed; inset: 0; display: grid; place-content: center; padding: 30px; text-align: center; }

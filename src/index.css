@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", "Noto Sans Kannada", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Malayalam", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-script: "La Belle Aurore", "Cormorant Garamond", cursive;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #07030a;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm parchment paper matching the attached paper card artwork */
+.parchment-card {
+  background:
+    radial-gradient(ellipse at 22% 16%, rgba(255, 252, 240, 0.94), transparent 62%),
+    radial-gradient(ellipse at 86% 88%, rgba(208, 174, 120, 0.36), transparent 56%),
+    linear-gradient(155deg, #f6eed9 0%, #eadcb9 52%, #dfd0aa 100%);
+  color: #261b12;
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.62),
+    0 0 42px rgba(255, 224, 170, 0.22),
+    inset 0 0 0 1px rgba(118, 84, 44, 0.22),
+    inset 0 0 48px rgba(145, 108, 56, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parchment-card {
+    transition: opacity 200ms ease !important;
+  }
+}

@@ -1,0 +1,720 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>For you</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A dark, quiet English love-letter landing page. You scroll through a few short thoughts, then press and hold a glowing seed until it opens into a full-screen 3D flower made of 'I love you' in 117 languages. A surprise gift page for a partner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500&family=Great+Vibes&display=swap">
+<style>
+/* Layout: one slow vertical letter. Text sits left on a narrow column, the seed is the only centred thing. */
+:root{
+  --ground:#07030a;
+  --ground-2:#14081a;
+  --ink:#f6e8ee;
+  --ink-dim:#b99dab;
+  --rose:#f08aa6;
+  --gold:#ffd7a0;
+  --leaf:#6fbf99;
+  --display:"Cormorant Garamond",Georgia,serif;
+  --body:"Jost",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--ground)}
+body{
+  margin:0;background:var(--ground);color:var(--ink);font:300 1.08rem/1.8 var(--body);
+  padding-block:0;
+  padding-left:max(20px,env(safe-area-inset-left,0px));
+  padding-right:max(20px,env(safe-area-inset-right,0px));
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(60rem 40rem at 85% -5%,rgba(240,138,166,.16),transparent 60%),
+    radial-gradient(50rem 40rem at -10% 55%,rgba(111,191,153,.07),transparent 60%),
+    radial-gradient(40rem 30rem at 90% 100%,rgba(255,215,160,.09),transparent 60%);
+  background-attachment:fixed;
+}
+body.locked{overflow:hidden;height:100%}
+.wrap{max-width:38rem;margin-inline:auto}
+.eyebrow{font:400 .72rem/1 var(--body);letter-spacing:.32em;text-transform:uppercase;color:var(--rose);margin:0}
+h1,h2{font-family:var(--display);font-weight:300;margin:0;text-wrap:balance;line-height:1.1;letter-spacing:-.01em}
+h1{font-size:clamp(3.2rem,14vw,6rem)}
+h2{font-size:clamp(2.1rem,8vw,3.2rem)}
+p{margin:0}
+.dim{color:var(--ink-dim)}
+
+/* hero: a full first screen whose only job is to make her scroll */
+.hero{min-height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(4rem,12vh,6rem) 1.6rem}
+.hero .top{display:grid;gap:1.6rem;margin-block:auto}
+.hero h1 em{font-style:italic;color:var(--rose)}
+.lede{max-width:28rem;color:var(--ink)}
+.cue{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:start;gap:.7rem;padding:.5rem 0;color:var(--ink-dim);font:400 .72rem/1 var(--body);letter-spacing:.3em;text-transform:uppercase;transition:opacity .4s}
+.cue:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+.cue .line{position:relative;display:block;width:1px;height:4.2rem;background:rgba(240,138,166,.25);overflow:hidden}
+.cue .line::after{content:"";position:absolute;left:0;top:0;width:1px;height:45%;background:linear-gradient(transparent,var(--rose),var(--gold));animation:drip 2.2s cubic-bezier(.5,0,.3,1) infinite}
+.cue b{font-weight:400;color:var(--ink)}
+@keyframes drip{0%{transform:translateY(-110%)}100%{transform:translateY(230%)}}
+.prog{position:fixed;z-index:35;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--rose),var(--gold));pointer-events:none}
+body.locked .prog{display:none}
+
+section{padding-block:clamp(3.5rem,11vh,6.5rem)}
+.rule{height:1px;background:linear-gradient(90deg,rgba(240,138,166,.5),transparent);border:0;margin:0}
+
+/* thoughts: ideas I crossed out */
+.ideas{list-style:none;padding:0;margin:2.2rem 0 0;display:grid;gap:1.4rem}
+.ideas li{display:grid;gap:.15rem;padding-left:1.1rem;border-left:1px solid rgba(240,138,166,.25)}
+.ideas .tried{font-family:var(--display);font-style:italic;font-size:1.7rem;line-height:1.3;width:fit-content;
+  background:linear-gradient(var(--rose),var(--rose)) 0 58%/0% 1.5px no-repeat;transition:background-size 1.1s cubic-bezier(.6,0,.2,1) .25s}
+.ideas .why{color:var(--ink-dim);font-size:.98rem}
+.ideas li.in .tried{background-size:100% 1.5px;color:var(--ink-dim)}
+.verdict{margin-top:2.4rem;font-family:var(--display);font-style:italic;font-size:1.9rem;line-height:1.3;color:var(--gold)}
+
+/* the number */
+.count{display:flex;align-items:baseline;gap:.5rem;font-family:var(--display);margin-block:1.2rem .4rem}
+.count b{font-weight:300;font-style:italic;font-size:clamp(6rem,30vw,11rem);line-height:1;color:var(--rose);font-variant-numeric:tabular-nums}
+.count span{font-size:2rem;font-style:italic}
+.stat{font-size:.72rem;color:var(--ink-dim);letter-spacing:.28em;text-transform:uppercase}
+
+/* gate */
+.gate{display:grid;justify-items:center;text-align:center;gap:1.6rem;padding-block:clamp(4rem,12vh,7rem) clamp(5rem,16vh,9rem)}
+.gate h2{max-width:20rem}
+.seedbtn{
+  --p:0;position:relative;width:11.5rem;height:11.5rem;border-radius:50%;border:0;padding:0;background:none;color:inherit;
+  cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline:0;
+}
+.seedbtn:focus-visible{box-shadow:0 0 0 3px var(--gold);border-radius:50%}
+.seedbtn .glow{position:absolute;inset:-35%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(240,138,166,calc(.16 + var(--p)*.55)) 0,rgba(255,215,160,calc(var(--p)*.25)) 35%,transparent 68%);
+  transform:scale(calc(.85 + var(--p)*.55));animation:breathe 3.4s ease-in-out infinite}
+@keyframes breathe{50%{filter:brightness(1.35)}}
+.seedbtn svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring-bg{fill:none;stroke:rgba(246,232,238,.16);stroke-width:1.5}
+.ring{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:calc(326.7*(1 - var(--p)));transform:rotate(-90deg);transform-origin:50% 50%}
+.core{position:absolute;left:50%;top:50%;width:4.2rem;height:5.6rem;transform:translate(-50%,-50%) scale(calc(1 + var(--p)*.35));
+  border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+  background:radial-gradient(ellipse at 38% 30%,#ffe9c9 0,var(--rose) 45%,#8d2a52 100%);
+  box-shadow:0 0 calc(18px + var(--p)*60px) rgba(240,138,166,calc(.35 + var(--p)*.5));
+  transition:transform .12s linear}
+.hint{min-height:3.4rem;color:var(--ink-dim);font-size:1rem;max-width:20rem}
+.hint strong{color:var(--ink);font-weight:400}
+.sign{margin-top:1rem;font-family:var(--display);font-style:italic;font-size:1.4rem;color:var(--ink-dim)}
+
+/* reveal veil + flower */
+.veil{position:fixed;inset:0;z-index:50;background:#050205;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .9s cubic-bezier(.45,0,.2,1)}
+.veil.on{opacity:1;pointer-events:auto}
+.veil p{font-family:var(--display);font-style:italic;font-size:clamp(2.6rem,10vw,4rem);color:var(--gold);opacity:0;transform:translateY(8px);transition:opacity 1s ease,transform 1s ease}
+.veil.say p{opacity:1;transform:none}
+.stage{position:fixed;inset:0;z-index:40;display:none;opacity:0;transition:opacity 2.6s cubic-bezier(.4,0,.2,1);isolation:isolate;
+  background:
+    radial-gradient(60% 45% at 50% 36%,rgba(255,110,165,.34),transparent 70%),
+    radial-gradient(45% 35% at 18% 78%,rgba(255,170,120,.20),transparent 70%),
+    radial-gradient(55% 45% at 85% 70%,rgba(170,90,255,.28),transparent 70%),
+    linear-gradient(180deg,#1a0618 0%,#2a0a26 55%,#3a1030 100%);
+  animation:aurora 14s ease-in-out infinite alternate}
+.stage.on{display:block}
+.stage.vis{opacity:1}
+@keyframes aurora{from{filter:hue-rotate(-12deg)}to{filter:hue-rotate(14deg)}}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;mix-blend-mode:screen;filter:saturate(1.55) brightness(1.18) contrast(1.06)}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(10,2,12,.55) 100%)}
+#petals{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none;display:none}
+#petals.on{display:block}
+.hud{position:fixed;z-index:60;left:0;right:0;pointer-events:none;display:none}
+.hud.on{display:block}
+.hud.top{top:0;padding:calc(env(safe-area-inset-top,0px) + 12px) max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px));display:none;justify-content:space-between}
+.hud.top.on{display:flex}
+.hud button{pointer-events:auto}
+.chip{font:400 .72rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:rgba(7,3,10,.55);border:1px solid rgba(246,232,238,.22);border-radius:99px;padding:.7rem 1rem;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.chip:hover{border-color:var(--gold)}
+.chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sfx{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(14px,env(safe-area-inset-right,0px))}
+body.locked .sfx{display:none}
+.sig{font-family:"Great Vibes","Cormorant Garamond",cursive;font-size:.8rem;line-height:1.2;color:var(--ink-dim);opacity:.5;text-align:center;letter-spacing:.03em;margin:0}
+.sig span{font-size:.55rem;vertical-align:.12em;margin-right:.3rem;filter:saturate(.7)}
+.foot{padding-block:1rem calc(env(safe-area-inset-bottom,0px) + 2.5rem)}
+.sig.fixed{position:fixed;z-index:61;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 6px);display:none;pointer-events:none;font-size:.78rem;opacity:.38}
+body.locked .sig.fixed{display:block}
+.note{position:fixed;z-index:60;left:0;right:0;pointer-events:none;visibility:hidden;bottom:0;padding:5rem max(18px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 34px) max(18px,env(safe-area-inset-left,0px));
+  background:linear-gradient(transparent,rgba(5,2,5,.82) 55%);opacity:0;transform:translateY(14px);transition:opacity 2.4s cubic-bezier(.3,0,.2,1),transform 2.4s cubic-bezier(.3,0,.2,1)}
+.note.on{opacity:1;transform:none;visibility:visible}
+.note button{pointer-events:auto}
+.note .in{max-width:34rem;margin-inline:auto;display:grid;gap:.6rem;text-align:center;justify-items:center}
+.note .small{color:var(--ink-dim);font-size:.95rem}
+.note .big{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(2.6rem,11vw,4.2rem);line-height:1.1;color:var(--ink);text-shadow:0 0 28px rgba(240,138,166,.55)}
+.note .acts{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:.6rem}
+
+@media (prefers-reduced-motion:reduce){
+  .cue .line::after,.seedbtn .glow{animation:none}
+  .ideas .tried,.veil,.veil p,.note{transition:none}
+}
+</style>
+
+<main class="wrap" id="page">
+  <header class="hero">
+    <div class="top">
+      <p class="eyebrow">For you</p>
+      <h1>I made you<br>a <em>small</em> thing.</h1>
+      <p class="lede">For a long time I wondered how to tell you. In the end, instead of saying it, I built it.</p>
+    </div>
+    <button class="cue" id="cue" type="button" aria-label="Scroll down"><span><b>Scroll down</b><br><br>it is waiting for you</span><i class="line"></i></button>
+  </header>
+
+  <hr class="rule">
+
+  <section id="thoughts">
+    <p class="eyebrow">What I considered</p>
+    <h2 style="margin-top:1rem">It took many nights to decide what to give you.</h2>
+    <ul class="ideas">
+      <li><span class="tried">Write you a long letter</span><span class="why">But the words turn ordinary the moment I sit down.</span></li>
+      <li><span class="tried">Send you a song</span><span class="why">But a song is always someone else's words.</span></li>
+      <li><span class="tried">Buy something from a shop</span><span class="why">But anyone can buy what a shop sells.</span></li>
+    </ul>
+    <p class="verdict">I wanted something that exists nowhere else.</p>
+  </section>
+
+  <hr class="rule">
+
+  <section id="number">
+    <p class="eyebrow">So I went looking</p>
+    <div class="count" aria-label="117 languages"><b id="n" data-to="117">117</b><span>languages</span></div>
+    <p class="lede">Across the world, people say one and the same thing. Each in their own way, in their own letters.</p>
+    <p class="lede" style="margin-top:1rem">I gathered them one by one. <span id="sent" style="color:var(--gold)">14,795</span> sentences in all. I won't show them to you one at a time. Together, they became a seed.</p>
+    <p class="stat" style="margin-top:1.4rem">14,795 sentences · 117 languages · for one person</p>
+  </section>
+
+  <hr class="rule">
+
+  <section class="gate" id="gate">
+    <h2>Hold this seed.</h2>
+    <button class="seedbtn" id="seed" type="button" aria-label="Press and hold the seed">
+      <span class="glow"></span>
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring" cx="60" cy="60" r="52"/></svg>
+      <span class="core"></span>
+    </button>
+    <p class="hint" id="hint">Press and hold. Don't let go until something happens.</p>
+    <p class="sign" id="sign">Yours, always</p>
+  </section>
+  <footer class="foot"><p class="sig"><span>❤️</span>By Omar</p></footer>
+</main>
+
+<!-- reveal layers -->
+<div class="prog" id="prog"></div>
+<button class="chip sfx" id="sfx" type="button">♪ Tap for music</button>
+<div class="stage" id="stage"></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+<p class="sig fixed" aria-hidden="true"><span>❤️</span>By Omar</p>
+<div class="veil" id="veil"><p>Here you go</p></div>
+<div class="hud top" id="hudTop">
+  <button class="chip" id="back" type="button">← Back</button>
+  <button class="chip" id="mute" type="button" aria-pressed="false">Sound off</button>
+</div>
+<div class="note" id="note">
+  <div class="in">
+    <p class="small">There are 117 languages in this flower. But the one I mean most is this.</p>
+    <p class="big" id="final">I love you.</p>
+    <div class="acts"><button class="chip" id="again" type="button">Watch again</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ---- Edit these before sending ---- */
+  var CONFIG = {
+    flowerFile: 'love-flower.html',
+    bgmFile: 'bgm.mp3',   // put your song clip next to this file
+    bgmStart: 0,          // seconds into the file to begin (use this to jump to the best part)
+    bgmVolume: .85,
+    pianoKey: 0,          // transpose the soft piano by semitones to match your song's key
+    pianoBpm: 62,
+    pianoVolume: 1,       // 0 to 1; automatically halves when your song file is playing
+    sign: 'Yours, always',
+    finalLine: 'I love you.',
+    holdMs: 3200,
+    noteAfterMs: 21000
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var bn = function(n){ try { return Number(n).toLocaleString('en-US'); } catch(e){ return String(n); } };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  $('sign').textContent = CONFIG.sign;
+  $('final').textContent = CONFIG.finalLine;
+
+  /* scroll reveals: start from visible, only dim what is below the fold */
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); e.target.style.opacity=''; e.target.style.transform=''; io.unobserve(e.target); } });
+  }, {threshold:.6}) : null;
+  if(io){
+    document.querySelectorAll('.ideas li').forEach(function(li){ io.observe(li); });
+  }
+
+  /* scroll invitation: progress line, fading cue, tap to continue */
+  var prog = $('prog'), cue = $('cue'), tick2 = false;
+  function onScroll(){
+    if(tick2) return; tick2 = true;
+    requestAnimationFrame(function(){
+      tick2 = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      prog.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY/max) : 0) + ')';
+      cue.style.opacity = Math.max(0, 1 - window.scrollY/160);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  cue.addEventListener('click', function(){ var t = $('thoughts'); if(t) t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'}); });
+
+  /* number count-up */
+  var nEl = $('n'), counted = false;
+  if(io && !reduce){
+    new IntersectionObserver(function(es, o){
+      es.forEach(function(e){
+        if(e.isIntersecting && !counted){
+          counted = true; o.disconnect();
+          var t0 = performance.now(), to = 117;
+          (function step(t){
+            var k = Math.min(1,(t-t0)/1800), v = Math.round(to*(1-Math.pow(1-k,3)));
+            nEl.textContent = bn(v);
+            if(k<1) requestAnimationFrame(step);
+          })(t0);
+        }
+      });
+    },{threshold:.7}).observe(nEl);
+  }
+
+
+  /* ---- soft seed clicks while holding ---- */
+  var clickAcc = 0;
+  function seedClick(k){
+    if(!pAc || muted) return;
+    try {
+      if(pAc.state === 'suspended') pAc.resume();
+      var t = pAc.currentTime, len = Math.floor(pAc.sampleRate*.03), buf = pAc.createBuffer(1, len, pAc.sampleRate), d = buf.getChannelData(0);
+      for(var i=0;i<len;i++) d[i] = (Math.random()*2-1)*Math.pow(1-i/len, 4);
+      var src = pAc.createBufferSource(); src.buffer = buf;
+      var bp = pAc.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800 + Math.random()*1800 + k*1200; bp.Q.value = 3;
+      var g = pAc.createGain(); g.gain.value = .09 + k*.12;
+      src.connect(bp); bp.connect(g); g.connect(pAc.destination); src.start(t);
+    } catch(e){}
+  }
+
+  /* ---- hold to open ---- */
+  var seed = $('seed'), hint = $('hint');
+  var p = 0, holding = false, last = 0, raf = 0, done = false, pulses = 0;
+  function vib(ms){ try { if(navigator.vibrate) navigator.vibrate(ms); } catch(e){} }
+  function paint(){ var e = p*p*(3-2*p); seed.style.setProperty('--p', e.toFixed(4)); }
+  function tick(t){
+    var dt = Math.min(64, t - last); last = t;
+    p += holding ? dt/CONFIG.holdMs : -dt/(CONFIG.holdMs*.5);
+    p = Math.max(0, Math.min(1, p));
+    paint();
+    if(holding){
+      clickAcc += dt/1000*(2.5 + 9*p);
+      if(clickAcc >= 1){ clickAcc = 0; seedClick(p); }
+      var stage = Math.floor(p*4);
+      if(stage > pulses){ pulses = stage; vib(18); }
+      hint.innerHTML = p < .34 ? 'Keep holding…' : p < .67 ? 'Something is happening…' : '<strong>Almost. Don\'t let go.</strong>';
+    }
+    if(p >= 1){ cancelAnimationFrame(raf); raf = 0; reveal(); return; }
+    if(holding || p > 0){ raf = requestAnimationFrame(tick); } else { raf = 0; }
+  }
+  function press(e){
+    if(done) return;
+    if(e && e.preventDefault) e.preventDefault();
+    bgmPrime();
+    holding = true; last = performance.now();
+    if(!raf) raf = requestAnimationFrame(tick);
+  }
+  function release(){
+    if(!holding) return;
+    holding = false; pulses = 0;
+    if(!done && p > .05) hint.innerHTML = 'Once more. A little longer this time.';
+  }
+  seed.addEventListener('pointerdown', function(e){ try{ seed.setPointerCapture(e.pointerId); }catch(_){} press(e); });
+  seed.addEventListener('pointerup', release);
+  seed.addEventListener('pointercancel', release);
+  seed.addEventListener('lostpointercapture', release);
+  seed.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  seed.addEventListener('keydown', function(e){ if((e.key===' '||e.key==='Enter') && !e.repeat){ press(e); } });
+  seed.addEventListener('keyup', function(e){ if(e.key===' '||e.key==='Enter'){ release(); } });
+
+
+  /* ---- background music (your own audio file) ----
+     Primary path: Web Audio (fetch + decode). It works on iPhone/Safari and Chrome because the
+     AudioContext is unlocked by the first tap. Fallback: a plain <audio> element. */
+  var bgm = null, bgmOk = false, bgmFade = 0, bgmMode = '', bgmBuf = null, bgmGain = null, bgmSrc = null, bgmLoading = false, bgmStopT = 0;
+  function bgmWarn(m, e){ try { console.warn('[bgm] ' + m, e || ''); } catch(_){} }
+  function bgmPrime(){
+    if(bgmLoading || !CONFIG.bgmFile) return;
+    bgmLoading = true;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC || !window.fetch){ primeElement(); return; }
+      pAc = pAc || new AC();
+      if(pAc.state === 'suspended') pAc.resume();
+      fetch(CONFIG.bgmFile)
+        .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); })
+        .then(function(ab){ return new Promise(function(res, rej){ var q = pAc.decodeAudioData(ab, res, rej); if(q && q.catch) q.catch(rej); }); })
+        .then(function(b){ bgmBuf = b; bgmMode = 'web'; bgmOk = true; })
+        .catch(function(err){ bgmWarn('web audio path failed, trying <audio>', err); primeElement(); });
+    } catch(e){ bgmWarn('prime failed', e); primeElement(); }
+  }
+  function primeElement(){
+    try {
+      bgm = new Audio(); bgm.preload = 'auto'; bgm.loop = true; bgm.muted = true; bgm.volume = 0;
+      bgm.addEventListener('canplay', function(){ bgmMode = 'el'; bgmOk = true; });
+      bgm.addEventListener('error', function(){ bgmWarn('audio element error', bgm && bgm.error); bgmOk = false; bgm = null; });
+      bgm.src = CONFIG.bgmFile;
+      var pr = bgm.play(); if(pr && pr.catch) pr.catch(function(){});
+    } catch(e){ bgmWarn('element failed', e); bgm = null; }
+  }
+  function bgmFadeTo(target, ms){
+    if(bgmMode === 'web'){
+      if(!bgmGain || !bgmSrc) return;
+      try {
+        var t = pAc.currentTime, g = bgmGain.gain;
+        var v = g.value, n = 48, cv = new Float32Array(n);
+        for(var i=0;i<n;i++){ var k = i/(n-1), e = k*k*(3-2*k); cv[i] = v + (target - v)*e; }
+        g.cancelScheduledValues(t); g.setValueAtTime(v, t); g.setValueCurveAtTime(cv, t, Math.max(.05, ms/1000));
+        clearTimeout(bgmStopT);
+        if(target === 0){ var sNode = bgmSrc; bgmStopT = setTimeout(function(){ try{ sNode.stop(); }catch(e){} if(bgmSrc === sNode) bgmSrc = null; }, ms + 80); }
+      } catch(e){}
+      return;
+    }
+    if(!bgm) return;
+    cancelAnimationFrame(bgmFade);
+    var a = bgm, v0 = a.volume, t0 = performance.now();
+    (function st(tt){
+      var k = Math.min(1,(tt-t0)/ms); a.volume = Math.max(0,Math.min(1, v0 + (target-v0)*k));
+      if(k<1) bgmFade = requestAnimationFrame(st); else if(target===0){ try{ a.pause(); }catch(e){} }
+    })(t0);
+  }
+  function bgmPlay(){
+    if(!bgmOk) return false;
+    if(bgmMode === 'web'){
+      try {
+        if(pAc.state === 'suspended') pAc.resume();
+        clearTimeout(bgmStopT);
+        if(bgmSrc){ try{ bgmSrc.stop(); }catch(e){} }
+        bgmSrc = pAc.createBufferSource(); bgmSrc.buffer = bgmBuf; bgmSrc.loop = true;
+        bgmGain = pAc.createGain(); bgmGain.gain.value = 0;
+        bgmSrc.connect(bgmGain); bgmGain.connect(pAc.destination);
+        bgmSrc.start(0, Math.max(0, Math.min(CONFIG.bgmStart || 0, bgmBuf.duration - 1)));
+        bgmFadeTo(muted ? 0.0001 : CONFIG.bgmVolume, 4000);
+        return true;
+      } catch(e){ bgmWarn('web play failed', e); return false; }
+    }
+    if(!bgm) return false;
+    try {
+      bgm.currentTime = CONFIG.bgmStart || 0; bgm.muted = false; bgm.volume = 0;
+      var pr = bgm.play();
+      if(pr && pr.catch) pr.catch(function(err){ bgmWarn('play blocked', err); if(!muted && !pOn) pianoStart(false); });
+      bgmFadeTo(muted ? 0.0001 : CONFIG.bgmVolume, 4000);
+      return true;
+    } catch(e){ bgmWarn('element play failed', e); return false; }
+  }
+
+  /* ---- soft generative piano ---- */
+  var pAc = null, pMaster = null, pTimer = 0, pNext = 0, pStep = 0, pBar = 0, pOn = false, pLevel = 1;
+  var CHORDS = [[48,60,64,67,71],[45,57,60,64,67],[41,57,60,64,69],[43,59,62,64,67]];
+  var ARP = [0,1,2,3,4,3,2,1];
+  function mtof(m){ return 440*Math.pow(2,(m + (CONFIG.pianoKey||0) - 69)/12); }
+  function makeReverb(ctx){
+    var len = ctx.sampleRate*3.4, buf = ctx.createBuffer(2, len, ctx.sampleRate);
+    for(var c=0;c<2;c++){ var d = buf.getChannelData(c); for(var i=0;i<len;i++){ d[i] = (Math.random()*2-1)*Math.pow(1-i/len, 2.6); } }
+    var cv = ctx.createConvolver(); cv.buffer = buf; return cv;
+  }
+  function pianoNote(midi, t, vel, dur){
+    var f = mtof(midi), o = pAc.createGain(), lp = pAc.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.value = 900 + vel*3200; lp.Q.value = .3;
+    o.gain.setValueAtTime(0, t);
+    o.gain.linearRampToValueAtTime(vel, t + .006);
+    o.gain.exponentialRampToValueAtTime(vel*.35, t + .35);
+    o.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    [[1,1,0],[2,.32,3],[3,.12,-2],[4,.05,5]].forEach(function(h){
+      var os = pAc.createOscillator(), g = pAc.createGain();
+      os.type = 'sine'; os.frequency.value = f*h[0]; os.detune.value = h[2];
+      g.gain.value = h[1]; os.connect(g); g.connect(o); os.start(t); os.stop(t + dur + .1);
+    });
+    o.connect(lp); lp.connect(pMaster);
+  }
+  function pianoSchedule(){
+    var spb = 60/CONFIG.pianoBpm/2;
+    while(pNext < pAc.currentTime + .5){
+      var ch = CHORDS[pBar % CHORDS.length], j = (Math.random()-.5)*.02, t = pNext + j, v;
+      var idx = ARP[pStep];
+      if(pStep === 0){ pianoNote(ch[0], t, .5, 4.2); pianoNote(ch[0]+12, t, .18, 3); }
+      else if(pStep === 4){ pianoNote(ch[0]+12, t, .16, 2.4); }
+      if(pStep !== 0){
+        v = .16 + Math.random()*.07 + (pStep%2?0:.03);
+        pianoNote(ch[idx] + 0, t, v, 2.6);
+      } else {
+        pianoNote(ch[1], t + .03, .2, 3);
+      }
+      // sparse melody an octave above
+      if((pStep === 0 || pStep === 3 || pStep === 6) && Math.random() < (pStep===0 ? .75 : .45)){
+        var mel = ch[2 + ((Math.random()*3)|0)] + 12;
+        pianoNote(mel, t + .015, .27 + Math.random()*.06, 3.4);
+      }
+      pNext += spb; pStep++;
+      if(pStep >= 8){ pStep = 0; pBar++; }
+    }
+  }
+  function pianoStart(withSong){
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+      pAc = pAc || new AC(); if(pAc.state === 'suspended') pAc.resume();
+      pLevel = (CONFIG.pianoVolume||1) * (withSong ? .5 : 1);
+      var comp = pAc.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 3;
+      var dry = pAc.createGain(), wet = pAc.createGain(), rv = makeReverb(pAc);
+      pMaster = pAc.createGain(); pMaster.gain.value = 0;
+      dry.gain.value = .72; wet.gain.value = .55;
+      pMaster.connect(dry); pMaster.connect(rv); rv.connect(wet);
+      dry.connect(comp); wet.connect(comp); comp.connect(pAc.destination);
+      pMaster.gain.linearRampToValueAtTime(muted ? 0 : .5*pLevel, pAc.currentTime + 3);
+      pNext = pAc.currentTime + .15; pStep = 0; pBar = 0; pOn = true;
+      pianoSchedule(); pTimer = setInterval(pianoSchedule, 120);
+    } catch(e){}
+  }
+  function pianoStop(ms){
+    if(!pOn) return; pOn = false; clearInterval(pTimer);
+    var m = pMaster, ctx = pAc;
+    try { m.gain.cancelScheduledValues(ctx.currentTime); m.gain.setValueAtTime(m.gain.value, ctx.currentTime); m.gain.linearRampToValueAtTime(0, ctx.currentTime + (ms||1)/1000); } catch(e){}
+  }
+
+  /* ---- soft sound (starts only after the hold, which is a real tap) ---- */
+  var ac = null, master = null, muted = false;
+  function chime(){
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+      ac = ac || new AC(); if(ac.state === 'suspended') ac.resume();
+      master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+      var now = ac.currentTime;
+      master.gain.linearRampToValueAtTime(muted ? 0 : .06, now + 5);
+      [174.61, 261.63, 329.63, 392.0, 523.25].forEach(function(f, i){
+        var o = ac.createOscillator(), gn = ac.createGain();
+        o.type = i % 2 ? 'sine' : 'triangle'; o.frequency.value = f;
+        o.detune.value = (i - 2) * 4;
+        gn.gain.value = .22 / (1 + i*.35);
+        o.connect(gn); gn.connect(master); o.start(now + i*.5);
+      });
+    } catch(e){}
+  }
+  function setMute(m){
+    muted = m; var b = $('mute');
+    b.textContent = m ? 'Sound on' : 'Sound off'; b.setAttribute('aria-pressed', String(m));
+    $('sfx').textContent = m ? '♪ Music off' : '♪ Music on';
+    if(master && ac){ master.gain.cancelScheduledValues(ac.currentTime); master.gain.linearRampToValueAtTime(m ? 0 : .06, ac.currentTime + .5); }
+    if(pMaster && pAc && pOn){ pMaster.gain.cancelScheduledValues(pAc.currentTime); pMaster.gain.linearRampToValueAtTime(m ? 0 : .5*pLevel, pAc.currentTime + .5); }
+    if(bgmMode === 'web'){ if(bgmSrc) bgmFadeTo(m ? 0.0001 : CONFIG.bgmVolume, 500); }
+    else if(bgm && !bgm.paused){ bgmFadeTo(m ? 0.0001 : CONFIG.bgmVolume, 500); if(!m) bgm.muted = false; }
+  }
+  $('mute').addEventListener('click', function(){ setMute(!muted); });
+
+  /* iOS only unlocks audio after a finished tap, so keep nudging the context awake */
+  ['pointerup','touchend','click','keyup'].forEach(function(ev){
+    window.addEventListener(ev, function(){ try{ if(pAc && pAc.state === 'suspended') pAc.resume(); }catch(e){} }, true);
+  });
+
+  /* ---- music on the landing page: starts on the first tap/key (browsers require it) ---- */
+  function startLanding(){
+    if(!pOn && !muted && !done){ pianoStart(false); $('sfx').textContent = '♪ Music on'; }
+  }
+  ['pointerdown','keydown','touchend'].forEach(function(ev){
+    window.addEventListener(ev, function once(){ window.removeEventListener(ev, once, true); startLanding(); }, true);
+  });
+  $('sfx').addEventListener('click', function(){
+    if(!pOn && !muted){ return; }
+    setMute(!muted);
+    if(!muted && !pOn && !done) pianoStart(false);
+  });
+
+
+
+  /* ---- cherry blossom petals ---- */
+  var pc = $('petals'), px = pc.getContext('2d'), sprites = [], petals = [], petalRaf = 0, pLast = 0, pT = 0, pFade = 0, PW = 0, PH = 0, PD = 1;
+  var TONES = [['#fff4f7','#ffc9da'],['#ffe3ec','#ff9fbf'],['#ffd0e0','#ff7fa8'],['#fff0f5','#ffb3cc'],['#ffdbe8','#f78fb3']];
+  function buildSprites(){
+    if(sprites.length) return;
+    TONES.forEach(function(t){
+      var c = document.createElement('canvas'); c.width = c.height = 96;
+      var g = c.getContext('2d'); g.translate(48,48);
+      var gr = g.createRadialGradient(0,8,2,0,2,40); gr.addColorStop(0,t[0]); gr.addColorStop(1,t[1]);
+      g.fillStyle = gr; g.shadowColor = 'rgba(255,120,170,.55)'; g.shadowBlur = 8;
+      g.beginPath(); g.moveTo(0,-22);
+      g.bezierCurveTo(12,-40,40,-28,32,0);
+      g.bezierCurveTo(27,20,8,36,0,38);
+      g.bezierCurveTo(-8,36,-27,20,-32,0);
+      g.bezierCurveTo(-40,-28,-12,-40,0,-22);
+      g.fill();
+      g.shadowBlur = 0; g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1.2;
+      g.beginPath(); g.moveTo(0,-14); g.quadraticCurveTo(2,10,0,30); g.stroke();
+      sprites.push(c);
+    });
+  }
+  var sigSprites = [];
+  function buildSig(){
+    if(sigSprites.length) return;
+    ['#ffd9e6','#ffb3cc','#ffe2b8'].forEach(function(col){
+      var c = document.createElement('canvas'); c.width = 220; c.height = 64;
+      var g = c.getContext('2d'); g.font = '40px "Great Vibes","Cormorant Garamond",cursive';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.shadowColor = col; g.shadowBlur = 10; g.fillStyle = col;
+      g.fillText('By Omar', 110, 34);
+      sigSprites.push(c);
+    });
+  }
+  function sizePetals(){
+    PD = Math.min(2, window.devicePixelRatio || 1);
+    PW = window.innerWidth; PH = window.innerHeight;
+    pc.width = PW*PD; pc.height = PH*PD;
+  }
+  function spawn(p, anywhere){
+    var depth = Math.random();
+    p.depth = depth;
+    p.size = 9 + depth*depth*26 + Math.random()*5;
+    p.x = Math.random()*(PW*1.3) - PW*.2;
+    p.y = anywhere ? Math.random()*PH : -40 - Math.random()*PH*.3;
+    p.vy = 24 + depth*58 + Math.random()*14;
+    p.wind = 12 + depth*34;
+    p.amp = 14 + Math.random()*26;
+    p.sf = .5 + Math.random()*.9;
+    p.ph = Math.random()*6.28;
+    p.rot = Math.random()*6.28;
+    p.rs = (Math.random()-.5)*1.8;
+    p.flip = Math.random()*6.28;
+    p.fs = .8 + Math.random()*1.8;
+    p.spr = sprites[(Math.random()*sprites.length)|0];
+    p.a = .55 + depth*.45;
+    if(p.sig){
+      p.spr = sigSprites[(Math.random()*sigSprites.length)|0];
+      p.size = 40 + Math.random()*18; p.a = .26 + Math.random()*.1;
+      p.vy = 16 + Math.random()*14; p.wind = 6 + Math.random()*8; p.amp = 10 + Math.random()*10;
+      p.rot = (Math.random()-.5)*.5; p.rs = (Math.random()-.5)*.12; p.fs = 0;
+      p.x = Math.random()*PW*.85 + PW*.05;
+    }
+    return p;
+  }
+  function petalFrame(t){
+    var dt = Math.min(.05, (t - pLast)/1000 || .016); pLast = t; pT += dt;
+    pFade = Math.min(1, pFade + dt/3.2);
+    var gust = 1 + .55*Math.sin(pT*.35) + .25*Math.sin(pT*.9+1.3);
+    px.setTransform(PD,0,0,PD,0,0);
+    px.clearRect(0,0,PW,PH);
+    for(var i=0;i<petals.length;i++){
+      var p = petals[i];
+      p.y += p.vy*dt;
+      p.x += (p.wind*gust + Math.sin(pT*p.sf + p.ph)*p.amp)*dt;
+      p.rot += p.rs*dt*(1+gust*.3);
+      p.flip += p.fs*dt;
+      if(p.y > PH + 50 || p.x > PW + 80){ spawn(p, false); if(p.x > PW) p.x = -40 - Math.random()*PW*.3; }
+      if(p.sig){
+        var ss = p.size/110;
+        px.globalAlpha = p.a * pFade * Math.min(1, Math.max(0, Math.min(p.y+20, PH-p.y+20)/90));
+        px.setTransform(PD*Math.cos(p.rot)*ss, PD*Math.sin(p.rot)*ss, -PD*Math.sin(p.rot)*ss, PD*Math.cos(p.rot)*ss, PD*p.x, PD*p.y);
+        px.drawImage(p.spr, -110, -32);
+        continue;
+      }
+      var fl = Math.cos(p.flip), sy = .3 + .7*Math.abs(fl), s = p.size/96;
+      px.globalAlpha = p.a * pFade * pScale;
+      px.setTransform(PD*Math.cos(p.rot)*s*(.55+.45*sy), PD*Math.sin(p.rot)*s*(.55+.45*sy), -PD*Math.sin(p.rot)*s*sy, PD*Math.cos(p.rot)*s*sy, PD*p.x, PD*p.y);
+      px.drawImage(p.spr, -48, -48);
+    }
+    px.globalAlpha = 1;
+    petalRaf = requestAnimationFrame(petalFrame);
+  }
+  var pScale = 1;
+  function petalsStart(light){
+    buildSprites(); sizePetals(); pScale = light ? .55 : 1;
+    var n = light ? (reduce ? 4 : (PW < 600 ? 9 : 16)) : (reduce ? 14 : (PW < 600 ? 34 : 64));
+    buildSig();
+    petals = []; for(var i=0;i<n;i++) petals.push(spawn({}, true));
+    pFade = 0; pLast = performance.now(); pc.classList.add('on');
+    if(!petalRaf) petalRaf = requestAnimationFrame(petalFrame);
+  }
+  function petalsStop(){
+    cancelAnimationFrame(petalRaf); petalRaf = 0; pc.classList.remove('on'); px.clearRect(0,0,pc.width,pc.height);
+  }
+  window.addEventListener('resize', function(){ if(petalRaf) sizePetals(); });
+  petalsStart(true);
+
+  /* ---- reveal ---- */
+  var stageEl = $('stage'), veil = $('veil'), note = $('note'), top = $('hudTop'), timers = [];
+  function later(fn, ms){ var id = setTimeout(fn, ms); timers.push(id); return id; }
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+
+  function mountFlower(cb){
+    stageEl.innerHTML = '';
+    var f = document.createElement('iframe');
+    f.title = 'Your flower';
+    f.setAttribute('allowfullscreen','');
+    var fired = false;
+    function ready(){ if(fired) return; fired = true; cb && cb(); }
+    f.addEventListener('load', function(){ later(ready, 1200); });   // safety net
+    (function poll(n){
+      try {
+        var d = f.contentDocument;
+        if(d && d.querySelector('canvas')){ requestAnimationFrame(function(){ requestAnimationFrame(ready); }); return; }
+      } catch(e){ return; }
+      if(n < 140 && !fired) later(function(){ poll(n+1); }, 50);
+    })(0);
+    f.src = CONFIG.flowerFile + '?r=' + Date.now();
+    stageEl.appendChild(f);
+    stageEl.classList.add('on');
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ stageEl.classList.add('vis'); }); });
+    later(ready, 7000);
+  }
+
+  function reveal(){
+    done = true; vib([40,60,90]);
+    if(bgmOk) pianoStop(1500);
+    veil.classList.add('on');
+    later(function(){ veil.classList.add('say'); }, 150);
+    later(function(){
+      document.body.classList.add('locked');
+      mountFlower(function(){
+        (function(){
+          veil.classList.remove('on','say');
+          top.classList.add('on');
+          petalsStart();
+          if(!bgmPlay() && !muted && !pOn) pianoStart(false);
+          later(function(){ note.classList.add('on'); }, CONFIG.noteAfterMs);
+        })();
+      });
+    }, 1100);
+  }
+
+  function leave(){
+    clearTimers();
+    note.classList.remove('on'); top.classList.remove('on');
+    bgmFadeTo(0, 1200); pianoStop(1500);
+    veil.classList.add('on');
+    later(function(){
+      petalsStop(); stageEl.classList.remove('on','vis'); stageEl.innerHTML = '';
+      document.body.classList.remove('locked');
+      veil.classList.remove('on','say');
+      if(master && ac){ try{ master.gain.cancelScheduledValues(ac.currentTime); master.gain.linearRampToValueAtTime(0, ac.currentTime + .6); }catch(e){} }
+      bgmFadeTo(0, 800); pianoStop(800);
+      p = 0; done = false; holding = false; paint();
+      hint.innerHTML = 'Hold again, if you like.';
+      if(!muted && !pOn) pianoStart(false);
+      petalsStart(true);
+    }, 1300);
+  }
+
+  function replay(){
+    clearTimers();
+    note.classList.remove('on');
+    veil.classList.add('on');
+    later(function(){
+      mountFlower(function(){
+        later(function(){
+          veil.classList.remove('on');
+          later(function(){ note.classList.add('on'); }, CONFIG.noteAfterMs);
+        }, 400);
+      });
+    }, 1300);
+  }
+
+  $('back').addEventListener('click', leave);
+  $('again').addEventListener('click', replay);
+})();
+</script>
+
+</body></html>
