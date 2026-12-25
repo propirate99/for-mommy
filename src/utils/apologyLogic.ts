@@ -2,7 +2,7 @@ import { type ScriptGroup, type SorryLanguage } from '../data/sorryLanguages.ts'
 
 export type ThemeId = 'midnight-rose' | 'warm-parchment' | 'moonlit-plum' | 'golden-dusk';
 export type ViewMode = 'combined' | 'portrait' | 'bouquet' | 'letter';
-export type PortraitFocus = 'sinchana' | 'together' | 'full';
+export type PortraitFocus = 'portrait' | 'together' | 'full';
 
 export interface ThemePalette {
   id: ThemeId;
@@ -188,9 +188,8 @@ export function filterLanguages(
 }
 
 /**
- * Deterministic luminance -> character mapping for the Sinchana portrait text mosaic.
- * Alternates between "SINCHANA" and the active Sorry word across rows so both her name
- * and the heartfelt apology remain woven clearly into the portrait.
+ * Deterministic luminance -> character mapping for the portrait text mosaic.
+ * Alternates between a generic dedication and the active Sorry word across rows.
  */
 export function mapLuminanceToMosaic(
   r: number,
@@ -200,7 +199,7 @@ export function mapLuminanceToMosaic(
   brightness: number,
   col: number,
   row: number,
-  primaryName = 'SINCHANA',
+  primaryName = 'MOMMY',
   sorryWord = 'SORRY',
 ): { lum: number; char: string; isNameRow: boolean } {
   const rawLum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
@@ -226,7 +225,7 @@ export interface CropRect {
 }
 
 /**
- * Calculates source image crop rectangle for Sinchana focus, Together, or Full Photo
+ * Calculates source image crop rectangle for portrait, Together, or Full Photo
  * so the target subject sits cleanly inside any canvas aspect ratio (cover behavior).
  */
 export function computePortraitCrop(
@@ -242,7 +241,7 @@ export function computePortraitCrop(
 
   // Regions of interest in normalized image coordinates [0..1]
   const roi =
-    focus === 'sinchana'
+    focus === 'portrait'
       ? { cx: 0.345, cy: 0.53, w: 0.5, h: 0.88 }
       : focus === 'together'
         ? { cx: 0.52, cy: 0.5, w: 0.88, h: 0.94 }

@@ -7,7 +7,12 @@ import {
   UPLOADED_BG_IMAGE,
   UPLOADED_FLOWERS_SCRIPT,
 } from './assets.ts';
-import { computeHoldProgress, easeInOutCubic, filterLanguages } from './apologyLogic.ts';
+import {
+  computeHoldProgress,
+  easeInOutCubic,
+  filterLanguages,
+  mapLuminanceToMosaic,
+} from './apologyLogic.ts';
 
 describe('117 Sorry languages completeness', () => {
   it('contains exactly 117 unique sequential languages with non-empty native text', () => {
@@ -64,5 +69,13 @@ describe('computeHoldProgress & easing', () => {
     assert.equal(easeInOutCubic(0), 0);
     assert.equal(easeInOutCubic(0.5), 0.5);
     assert.equal(easeInOutCubic(1), 1);
+  });
+});
+
+describe('mapLuminanceToMosaic', () => {
+  it('uses a generic dedication instead of a personal name by default', () => {
+    const { char, isNameRow } = mapLuminanceToMosaic(255, 255, 255, 1, 1, 0, 0);
+    assert.equal(isNameRow, true);
+    assert.equal(char, 'M');
   });
 });

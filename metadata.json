@@ -1,6 +1,6 @@
 {
-  "name": "For Mommy — Sinchana",
-  "description": "An interactive pixel-art apology bouquet and multilingual portrait letter dedicated to Mommy (Sinchana) from Punith, featuring Sorry in 117 languages and South Indian poems on forgiveness.",
+  "name": "For Mommy",
+  "description": "A responsive interactive apology experience featuring a hold-to-bloom rose, a 3D bouquet, Sorry in 117 languages, optional music, and an illustrated letter with original poems.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

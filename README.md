@@ -1,10 +1,11 @@
-# For Mommy — Sinchana
+# For Mommy
 
-A personal, interactive apology experience created by Punith for Mommy (Sinchana).
+An interactive apology experience created as a heartfelt gift for a loved one.
 
-The page moves between a hold-to-bloom rose seed and a 3D flower bouquet. It displays
-"Sorry" in 117 languages, supports tap and mouse interactions, and opens a warm parchment
-letter with a detailed apology and original poems.
+The experience moves from a hold-to-bloom rose seed to a 3D flower bouquet, shares
+"Sorry" in 117 languages, and opens a warm parchment letter with an apology and original
+poems. It combines WebGL visuals, gentle animations, and optional music in a responsive
+single-page app.
 
 ## Features
 
