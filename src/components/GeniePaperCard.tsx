@@ -25,13 +25,29 @@ interface GeniePaperCardProps {
   onCloseComplete: () => void;
 }
 
-const CARD_LINES = [
-  "I'm so sorry I was wrong,",
-  "I didn't mean to fuss so long.",
-  'I made a mistake and made you sad,',
-  'I feel so sorry and so bad.',
-  'Please forgive your little one,',
-  'You are my brightest, sweetest mom!',
+const APOLOGY_LINES = [
+  'I am truly sorry for hurting you.',
+  'I was wrong, and I take responsibility',
+  'for the words and actions that caused pain.',
+  'I never wanted to make you feel unheard',
+  'or disappointed. Your feelings matter deeply.',
+  'Please forgive me and give me the chance',
+  'to listen better, choose kinder words,',
+  'and show through my actions that I have learned.',
+];
+
+const POEM_LINES = [
+  'If my words were a storm,',
+  'let my love be the quiet dawn.',
+  'I will mend what I have broken',
+  'with patience, care, and no excuses.',
+];
+
+const POEM_TWO_LINES = [
+  'A mother’s heart holds oceans;',
+  'mine has finally learned to listen.',
+  'Please let my apology bloom',
+  'into the love I have always meant.',
 ];
 
 const OPEN_DURATION_MS = 680;
@@ -182,11 +198,30 @@ export function GeniePaperCard({ open, originRect, onCloseComplete }: GeniePaper
       sg.font = `700 ${titleSize}px "La Belle Aurore", "Cormorant Garamond", cursive`;
       sg.fillText('Mommy,', padX, padY + titleSize * 0.65);
 
-      const bodySize = Math.min(23, Math.max(15.5, sw * 0.052));
-      const lineStep = Math.min(38, (sh - padY * 2.1 - titleSize) / (CARD_LINES.length + 0.6));
+      const bodySize = Math.min(17, Math.max(12.5, sw * 0.038));
       sg.font = `400 ${bodySize}px "La Belle Aurore", "Cormorant Garamond", cursive`;
-      CARD_LINES.forEach((line, i) => {
-        sg.fillText(line, padX, padY + titleSize + 24 + i * lineStep, sw - padX * 1.9);
+      let y = padY + titleSize + 18;
+      APOLOGY_LINES.forEach((line) => {
+        if (line) sg.fillText(line, padX, y, sw - padX * 1.9);
+        y += bodySize * 1.28;
+      });
+      y += bodySize * 0.5;
+      sg.font = `600 ${bodySize}px "La Belle Aurore", "Cormorant Garamond", cursive`;
+      sg.fillText('A Small Poem', padX, y, sw - padX * 1.9);
+      y += bodySize * 1.42;
+      sg.font = `400 ${bodySize}px "La Belle Aurore", "Cormorant Garamond", cursive`;
+      POEM_LINES.forEach((line) => {
+        if (line) sg.fillText(line, padX, y, sw - padX * 1.9);
+        y += bodySize * 1.25;
+      });
+      y += bodySize * 0.35;
+      sg.font = `600 ${bodySize}px "La Belle Aurore", "Cormorant Garamond", cursive`;
+      sg.fillText('For My Heart', padX, y, sw - padX * 1.9);
+      y += bodySize * 1.42;
+      sg.font = `400 ${bodySize}px "La Belle Aurore", "Cormorant Garamond", cursive`;
+      POEM_TWO_LINES.forEach((line) => {
+        if (line) sg.fillText(line, padX, y, sw - padX * 1.9);
+        y += bodySize * 1.25;
       });
 
       const sigSize = Math.min(30, sw * 0.072);
@@ -340,7 +375,7 @@ export function GeniePaperCard({ open, originRect, onCloseComplete }: GeniePaper
       {/* Crisp settled warm parchment card matching the attached artwork */}
       <div
         ref={cardRef}
-        className={`parchment-card relative z-50 w-full max-w-[495px] rounded-xl px-7 py-9 sm:px-10 sm:py-11 ${
+        className={`parchment-card relative z-50 max-h-[86svh] w-full max-w-[495px] overflow-y-auto rounded-xl px-7 py-9 sm:px-10 sm:py-11 ${
           settled ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
@@ -358,10 +393,31 @@ export function GeniePaperCard({ open, originRect, onCloseComplete }: GeniePaper
           Mommy,
         </p>
 
-        <div className="font-script mt-3.5 space-y-2 text-[1.22rem] leading-relaxed text-[#2d1f14] sm:text-[1.42rem]">
-          {CARD_LINES.map((line) => (
+        <div className="font-script mt-3.5 space-y-1.5 text-[1.14rem] leading-relaxed text-[#2d1f14] sm:text-[1.28rem]">
+          {APOLOGY_LINES.map((line) => (
             <p key={line}>{line}</p>
           ))}
+        </div>
+
+        <div className="mt-7 border-t border-[#786b51]/25 pt-5">
+          <p className="font-script text-[1.35rem] font-semibold text-[#4a3524] sm:text-[1.5rem]">
+            A small poem
+          </p>
+          <div className="font-script mt-2 space-y-1.5 text-[1.08rem] leading-relaxed italic text-[#2d1f14] sm:text-[1.2rem]">
+            {POEM_LINES.map((line, index) =>
+              line ? (
+                <p key={`${line}-${index}`}>{line}</p>
+              ) : null,
+            )}
+          </div>
+          <p className="font-script mt-5 text-[1.28rem] font-semibold text-[#4a3524] sm:text-[1.42rem]">
+            For my heart
+          </p>
+          <div className="font-script mt-2 space-y-1.5 text-[1.08rem] leading-relaxed italic text-[#2d1f14] sm:text-[1.2rem]">
+            {POEM_TWO_LINES.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </div>
         </div>
 
         <p className="font-script mt-7 text-right text-[1.9rem] font-semibold text-[#261b12] sm:text-[2.15rem]">
