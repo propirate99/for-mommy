@@ -679,7 +679,9 @@ export function BouquetScene({ muted, onToggleMute, onBack }: BouquetSceneProps)
       {/* Minimal Top-Right Mute Button */}
       <button
         type="button"
+        data-music-toggle="true"
         onClick={onToggleMute}
+        aria-pressed={!muted}
         title={muted ? `Unmute ${TRACK_LABELS.bloom}` : `Mute ${TRACK_LABELS.bloom}`}
         aria-label={muted ? `Unmute ${TRACK_LABELS.bloom}` : `Mute ${TRACK_LABELS.bloom}`}
         className="fixed top-4 right-4 z-30 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#f6e8ee]/20 bg-[#07030a]/60 text-[#f6e8ee] backdrop-blur-sm transition-colors hover:border-[#ffd7a0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd7a0]"

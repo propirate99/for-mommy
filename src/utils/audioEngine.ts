@@ -32,6 +32,8 @@ class SceneAudioEngine {
   private muted = false;
   private currentStage: AudioStage = 'seed';
   private tracks: Partial<Record<AudioStage, HTMLAudioElement>> = {};
+  private primedStages = new Set<AudioStage>();
+  private autoplayBlocked = false;
   private fadeTimer: number | null = null;
   private lastTickTime = 0;
 
@@ -66,6 +68,15 @@ class SceneAudioEngine {
     audio.preload = 'auto';
     audio.volume = 0;
     audio.muted = this.muted;
+    audio.setAttribute?.('playsinline', 'true');
+    audio.addEventListener?.('canplay', () => {
+      if (this.muted || this.currentStage !== stage || !audio.paused) return;
+      const hasActivation =
+        typeof navigator !== 'undefined' && Boolean(navigator.userActivation?.hasBeenActive);
+      if (!this.autoplayBlocked || hasActivation) {
+        this.tryPlayActive();
+      }
+    });
     this.tracks[stage] = audio;
     return audio;
   }
@@ -77,16 +88,67 @@ class SceneAudioEngine {
     }
   }
 
-  private safePlay(audio: HTMLAudioElement): void {
+  private safePlay(audio: HTMLAudioElement, stage: AudioStage): void {
     try {
       const result = audio.play();
-      if (result && typeof result.catch === 'function') {
-        void result.catch(() => {
-          // Autoplay deferred until user gesture — retried cleanly on hold/tap.
-        });
+      if (result && typeof result.then === 'function') {
+        void result.then(
+          () => {
+            this.autoplayBlocked = false;
+            this.primedStages.add(stage);
+          },
+          (err: unknown) => {
+            const name = (err as { name?: string } | null)?.name;
+            if (name === 'NotAllowedError') {
+              this.autoplayBlocked = true;
+            }
+          },
+        );
+      } else {
+        this.autoplayBlocked = false;
+        this.primedStages.add(stage);
+      }
+    } catch (err: unknown) {
+      const name = (err as { name?: string } | null)?.name;
+      if (name === 'NotAllowedError') {
+        this.autoplayBlocked = true;
+      }
+    }
+  }
+
+  /**
+   * Silently pre-unlocks the alternate stage's HTMLAudioElement inside the user's
+   * first gesture so Safari/iOS WebKit permits automatic crossfade into Page 2.
+   */
+  private primeInactiveTrack(activeStage: AudioStage): void {
+    if (this.muted || typeof window === 'undefined') return;
+    const otherStage: AudioStage = activeStage === 'seed' ? 'bloom' : 'seed';
+    if (this.primedStages.has(otherStage)) return;
+
+    const other = this.getOrCreateTrack(otherStage);
+    if (!other) return;
+
+    this.primedStages.add(otherStage);
+    other.muted = true;
+    other.volume = 0;
+    try {
+      const result = other.play();
+      if (result && typeof result.then === 'function') {
+        void result.then(
+          () => {
+            if (this.currentStage !== otherStage) {
+              other.pause();
+              other.currentTime = 0;
+              other.muted = this.muted;
+            }
+          },
+          () => {
+            this.primedStages.delete(otherStage);
+          },
+        );
       }
     } catch {
-      // Ignore restricted playback errors.
+      this.primedStages.delete(otherStage);
     }
   }
 
@@ -100,12 +162,19 @@ class SceneAudioEngine {
 
     if (!incoming) return;
 
-    incoming.muted = this.muted;
-    if (outgoing) outgoing.muted = this.muted;
-
-    if (!this.muted) {
-      this.safePlay(incoming);
+    if (this.muted) {
+      incoming.muted = true;
+      incoming.volume = 0;
+      if (outgoing) {
+        outgoing.muted = true;
+        if (!outgoing.paused) outgoing.pause();
+      }
+      return;
     }
+
+    incoming.muted = false;
+    if (outgoing) outgoing.muted = false;
+    this.safePlay(incoming, incomingStage);
 
     const startInVol = incoming.volume;
     const startOutVol = outgoing ? outgoing.volume : 0;
@@ -117,7 +186,7 @@ class SceneAudioEngine {
       const ratio = Math.min(1, step / steps);
       incoming.volume = startInVol + (TARGET_BGM_VOLUME - startInVol) * ratio;
 
-      if (outgoing) {
+      if (outgoing && this.currentStage !== outgoingStage) {
         outgoing.volume = Math.max(0, startOutVol * (1 - ratio));
         if (ratio >= 1 && !outgoing.paused) {
           outgoing.pause();
@@ -135,8 +204,9 @@ class SceneAudioEngine {
   }
 
   public isActivePlaying(): boolean {
+    if (this.muted) return false;
     const active = this.tracks[this.currentStage];
-    return Boolean(active && !active.paused && !active.ended);
+    return Boolean(active && !active.muted && !active.paused && !active.ended);
   }
 
   public setStage(stage: AudioStage): void {
@@ -162,12 +232,19 @@ class SceneAudioEngine {
     const active = this.getOrCreateTrack(this.currentStage);
     if (!active) return;
 
+    const otherStage: AudioStage = this.currentStage === 'seed' ? 'bloom' : 'seed';
+    const other = this.tracks[otherStage];
+    if (other && this.fadeTimer === null && !other.paused) {
+      other.pause();
+      other.volume = 0;
+    }
+
     active.muted = false;
     if (active.paused) {
       if (this.fadeTimer === null) {
         active.volume = TARGET_BGM_VOLUME;
       }
-      this.safePlay(active);
+      this.safePlay(active, this.currentStage);
     } else if (this.fadeTimer === null && active.volume < TARGET_BGM_VOLUME - 0.02) {
       active.volume = TARGET_BGM_VOLUME;
     }
@@ -181,9 +258,19 @@ class SceneAudioEngine {
     this.muted = muted;
     (['seed', 'bloom'] as AudioStage[]).forEach((stage) => {
       const el = this.tracks[stage];
-      if (el) el.muted = muted;
+      if (!el) return;
+      if (muted) {
+        el.muted = true;
+        if (stage !== this.currentStage && !el.paused) {
+          el.pause();
+          el.volume = 0;
+        }
+      } else if (stage === this.currentStage) {
+        el.muted = false;
+      }
     });
     if (muted) {
+      this.clearFade();
       this.stopHoldCharge();
     } else {
       this.tryPlayActive();
@@ -193,6 +280,7 @@ class SceneAudioEngine {
   public unlock(): void {
     this.ensureContext();
     this.tryPlayActive();
+    this.primeInactiveTrack(this.currentStage);
   }
 
   /**

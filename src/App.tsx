@@ -34,33 +34,69 @@ export default function App() {
     audioEngine.setStage(stage);
   }, [stage]);
 
-  // Retry audio playback on the first user interaction to satisfy autoplay policies
+  // Keep music ON by default: unlock audio on the very first activation gesture and on tab focus/restore
   useEffect(() => {
-    const unlockOnGesture = () => {
+    const activationEvents = [
+      'pointerdown',
+      'pointerup',
+      'mousedown',
+      'mouseup',
+      'touchstart',
+      'touchend',
+      'click',
+      'keydown',
+      'keyup',
+    ] as const;
+
+    const unlockOnGesture = (event: Event) => {
+      const target = event.target as Element | null;
+      // Let the music button handle its own click when playback hasn't started yet
+      // so tapping "MUSIC ON" starts sound instead of toggling to OFF.
+      if (target?.closest?.('[data-music-toggle="true"]')) {
+        return;
+      }
       if (!audioEngine.isMuted() && !audioEngine.isActivePlaying()) {
         audioEngine.unlock();
       }
     };
-    window.addEventListener('pointerdown', unlockOnGesture, { passive: true });
-    window.addEventListener('touchstart', unlockOnGesture, { passive: true });
-    window.addEventListener('keydown', unlockOnGesture, { passive: true });
+
+    const resumeIfAllowed = () => {
+      if (document.visibilityState !== 'hidden' && !audioEngine.isMuted() && !audioEngine.isActivePlaying()) {
+        audioEngine.tryPlayActive();
+      }
+    };
+
+    activationEvents.forEach((evt) => {
+      window.addEventListener(evt, unlockOnGesture, { capture: true, passive: true });
+    });
+    window.addEventListener('pageshow', resumeIfAllowed);
+    window.addEventListener('focus', resumeIfAllowed);
+    document.addEventListener('visibilitychange', resumeIfAllowed);
+
     return () => {
-      window.removeEventListener('pointerdown', unlockOnGesture);
-      window.removeEventListener('touchstart', unlockOnGesture);
-      window.removeEventListener('keydown', unlockOnGesture);
+      activationEvents.forEach((evt) => {
+        window.removeEventListener(evt, unlockOnGesture, { capture: true });
+      });
+      window.removeEventListener('pageshow', resumeIfAllowed);
+      window.removeEventListener('focus', resumeIfAllowed);
+      document.removeEventListener('visibilitychange', resumeIfAllowed);
     };
   }, []);
 
   const handleToggleMute = useCallback(() => {
-    setMuted((prev) => {
-      const next = !prev;
-      audioEngine.setMuted(next);
-      if (!next) {
-        audioEngine.unlock();
-      }
-      return next;
-    });
-  }, []);
+    // If music defaults ON (!muted) but browser blocked autoplay until this click,
+    // unlock and start playing while keeping Music ON.
+    if (!muted && !audioEngine.isActivePlaying()) {
+      audioEngine.unlock();
+      return;
+    }
+    const next = !muted;
+    setMuted(next);
+    audioEngine.setMuted(next);
+    if (!next) {
+      audioEngine.unlock();
+    }
+  }, [muted]);
 
   const handleBloomComplete = useCallback(() => {
     setStage('bloom');

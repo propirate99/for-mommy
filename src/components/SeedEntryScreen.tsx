@@ -348,10 +348,9 @@ export function SeedEntryScreen({ muted, onToggleMute, onComplete }: SeedEntrySc
       {/* Top-right Music Pill matching the reference */}
       <button
         type="button"
-        onClick={() => {
-          audioEngine.unlock();
-          onToggleMute();
-        }}
+        data-music-toggle="true"
+        onClick={onToggleMute}
+        aria-pressed={!muted}
         title={muted ? `Unmute ${TRACK_LABELS.seed}` : `Mute ${TRACK_LABELS.seed}`}
         aria-label={muted ? `Unmute ${TRACK_LABELS.seed}` : `Mute ${TRACK_LABELS.seed}`}
         className="fixed top-5 right-5 z-30 inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#f6e8ee]/25 bg-[#0b060d]/60 px-4 py-2 text-[11px] font-medium tracking-[0.2em] text-[#f5eef1]/90 uppercase backdrop-blur-sm transition-colors hover:border-[#e4849e]/70 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e4849e]"
